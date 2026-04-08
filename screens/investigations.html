@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>QUORIX_MCP // Incident Investigation</title>
+    <link href="./style.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .mono-data {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .threat-grid {
+            background-image: radial-gradient(#00FF41 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.03;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopAppBar -->
+    <header
+        class="bg-[#10141A] text-[#00FF41] font-headline tracking-tighter uppercase fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-3">
+        <div class="flex items-center gap-8">
+            <span class="text-xl font-black text-[#00FF41] tracking-widest">QUORIX_MCP</span>
+            <nav class="hidden md:flex gap-6">
+                <a class="text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95 px-2 py-1"
+                    href="./index.html">Dashboard</a>
+                <a class="text-[#00FF41] border-b-2 border-[#00FF41] transition-all duration-75 active:scale-95 px-2 py-1"
+                    href="./investigations.html">Investigations</a>
+                <a class="text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95 px-2 py-1"
+                    href="./reports.html">Reports</a>
+                <a class="text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95 px-2 py-1"
+                    href="#">System Logs</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="bg-[#1A1F26] px-3 py-1 flex items-center gap-2 border border-outline-variant/20">
+                <span class="material-symbols-outlined text-sm">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-xs uppercase font-mono w-48"
+                    placeholder="QUERY_ID..." type="text" />
+            </div>
+            <div class="flex gap-2">
+                <span class="material-symbols-outlined cursor-pointer hover:text-[#00FF41]">monitor_heart</span>
+                <span class="material-symbols-outlined cursor-pointer hover:text-[#00FF41]">security</span>
+                <span class="material-symbols-outlined cursor-pointer hover:text-[#00FF41]">sensors</span>
+            </div>
+        </div>
+    </header>
+    <div class="flex pt-14 h-screen overflow-hidden">
+        <!-- SideNavBar -->
+        <aside class="hidden md:flex flex-col h-full w-64 bg-[#0A0E14] border-r border-[#1A1F26] shrink-0">
+            <div class="p-6 flex items-center gap-3 bg-[#10141A]">
+                <div
+                    class="w-10 h-10 bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+                    <img class="w-full h-full object-cover" src="./assets/agent_avatar.png" />
+                </div>
+                <div>
+                    <div class="text-[#00FF41] font-black font-headline text-sm">QUORIX_01</div>
+                    <div class="text-[#DFE2EB]/60 text-[10px] font-mono uppercase tracking-widest">Autonomous Mode</div>
+                </div>
+            </div>
+            <nav class="flex-1 mt-4">
+                <div class="px-3 py-2 space-y-1">
+                    <a class="px-4 py-2 flex items-center gap-3 text-[#DFE2EB]/60 font-headline text-sm font-bold uppercase hover:bg-[#1A1F26] hover:text-[#00FF41] transition-colors duration-150 cursor-pointer"
+                        href="./index.html">
+                        <span class="material-symbols-outlined">grid_view</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a class="px-4 py-2 flex items-center gap-3 text-[#00FF41] bg-[#00FF41]/5 border-l-4 border-[#00FF41] font-headline text-sm font-bold uppercase transition-colors duration-150 cursor-pointer"
+                        href="./investigations.html">
+                        <span class="material-symbols-outlined">search_check</span>
+                        <span>Investigations</span>
+                    </a>
+                    <a class="px-4 py-2 flex items-center gap-3 text-[#DFE2EB]/60 font-headline text-sm font-bold uppercase hover:bg-[#1A1F26] hover:text-[#00FF41] transition-colors duration-150 cursor-pointer"
+                        href="./reports.html">
+                        <span class="material-symbols-outlined">analytics</span>
+                        <span>Reports</span>
+                    </a>
+                    <a class="px-4 py-2 flex items-center gap-3 text-[#DFE2EB]/60 font-headline text-sm font-bold uppercase hover:bg-[#1A1F26] hover:text-[#00FF41] transition-colors duration-150 cursor-pointer"
+                        href="./logs.html">
+                        <span class="material-symbols-outlined">terminal</span>
+                        <span>System Logs</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="p-4 border-t border-[#1A1F26]">
+                <button
+                    class="w-full bg-[#00FF41] text-[#003907] font-headline font-black py-3 text-xs tracking-tighter uppercase active:scale-95 transition-transform">
+                    DEPLOY COUNTERMEASURE
+                </button>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-surface relative">
+            <div class="threat-grid absolute inset-0 pointer-events-none"></div>
+            <div class="p-8 max-w-7xl mx-auto relative z-10">
+                <!-- Case Header -->
+                <div
+                    class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-l-4 border-on-tertiary-container pl-6">
+                    <div>
+                        <div class="text-on-tertiary-container font-mono text-sm tracking-widest mb-1">
+                            CRITICAL_INCIDENT_DETECTED</div>
+                        <h1 class="text-3xl md:text-4xl font-headline font-black text-on-surface tracking-tight uppercase">
+                            Case #SOC-2026-001: SQL Injection Attempt Identified
+                        </h1>
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <span
+                            class="bg-error-container/20 text-on-tertiary-container px-3 py-1 font-mono text-xs border border-on-tertiary-container/30">THREAT_LEVEL:
+                            OMEGA</span>
+                        <span class="text-on-surface/40 font-mono text-[10px]">TIMESTAMP: 2026-05-14T04:22:11.002Z</span>
+                    </div>
+                </div>
+                <!-- Bento Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Agent Reasoning (Asymmetric Focus) -->
+                    <section
+                        class="md:col-span-8 bg-surface-container-low p-6 border-t-2 border-primary-container shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2
+                                class="font-headline font-bold text-primary-container uppercase tracking-widest flex items-center gap-2">
+                                <span class="material-symbols-outlined">neurology</span>
+                                Agent Reasoning
+                            </h2>
+                            <span class="text-[10px] font-mono text-primary-container/50">COGNITIVE_PROCESS_TRACE.LOG</span>
+                        </div>
+                        <div class="space-y-6">
+                            <div
+                                class="relative pl-8 before:absolute before:left-0 before:top-2 before:w-4 before:h-4 before:bg-primary-container/20 before:border before:border-primary-container/50 after:absolute after:left-[7px] after:top-6 after:bottom-[-24px] after:w-[2px] after:bg-primary-container/10">
+                                <h3 class="text-xs font-headline font-bold text-on-surface uppercase mb-1">Step 1: Pattern
+                                    Recognition</h3>
+                                <p class="text-sm text-on-surface/70 leading-relaxed">System detected a sequence of
+                                    anomalous characters (`'`, `--`, `UNION SELECT`) within the `v1/auth/login` endpoint
+                                    request payload. Structural similarity index matched known Tali-Injection patterns with
+                                    98.4% confidence.</p>
+                            </div>
+                            <div
+                                class="relative pl-8 before:absolute before:left-0 before:top-2 before:w-4 before:h-4 before:bg-primary-container/20 before:border before:border-primary-container/50 after:absolute after:left-[7px] after:top-6 after:bottom-[-24px] after:w-[2px] after:bg-primary-container/10">
+                                <h3 class="text-xs font-headline font-bold text-on-surface uppercase mb-1">Step 2: Contextual
+                                    Correlation</h3>
+                                <p class="text-sm text-on-surface/70 leading-relaxed">Cross-referenced source IP
+                                    `192.168.1.45` with active user sessions. Found 44 failed login attempts in the
+                                    preceding 300ms. Behavioral analysis indicates non-human interaction speeds.</p>
+                            </div>
+                            <div
+                                class="relative pl-8 before:absolute before:left-0 before:top-2 before:w-4 before:h-4 before:bg-primary-container/20 before:border before:border-primary-container/50">
+                                <h3 class="text-xs font-headline font-bold text-on-surface uppercase mb-1">Step 3:
+                                    Intelligence Validation</h3>
+                                <p class="text-sm text-on-surface/70 leading-relaxed">Queried global threat feeds for IP
+                                    reputation. Correlation confirmed origin matches a known dark-net exit node frequently
+                                    associated with brute-force automated testing.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Status / Automatic Action Taken -->
+                    <section class="md:col-span-4 flex flex-col gap-6">
+                        <div
+                            class="bg-surface-container-high p-6 flex-1 flex flex-col justify-center items-center text-center border-b-2 border-secondary-container">
+                            <span class="material-symbols-outlined text-4xl text-secondary-container mb-4"
+                                data-weight="fill">verified_user</span>
+                            <h2 class="font-headline font-bold text-on-surface uppercase tracking-tighter">Automatic Action
+                                Taken</h2>
+                            <div class="mt-4 px-4 py-2 bg-secondary-container text-on-secondary font-black text-xl tracking-tighter">
+                                IP BLOCKED
+                            </div>
+                            <p class="mt-3 text-[10px] font-mono text-on-surface/40">DURATION: PERMANENT (ADMIN OVERRIDE
+                                REQUIRED)</p>
+                        </div>
+                        <div class="bg-surface-container-low p-6 border-l-2 border-primary-container">
+                            <h3 class="text-xs font-headline font-bold text-primary-container uppercase mb-3">System Health
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-[10px] font-mono uppercase">
+                                    <span class="text-on-surface/60">Integrity Check</span>
+                                    <span class="text-primary-container">PASSED</span>
+                                </div>
+                                <div class="w-full bg-surface-container-highest h-1">
+                                    <div class="bg-primary-container h-full w-[100%]"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-[10px] font-mono uppercase">
+                                    <span class="text-on-surface/60">DB Latency</span>
+                                    <span class="text-on-surface">12ms</span>
+                                </div>
+                                <div class="w-full bg-surface-container-highest h-1">
+                                    <div class="bg-primary-container h-full w-[12%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Evidence Log Section (Full Width) -->
+                    <section class="md:col-span-7 bg-surface-container-lowest p-6 border border-outline-variant/10">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-headline font-bold text-on-surface uppercase tracking-widest flex items-center gap-2">
+                                <span class="material-symbols-outlined">list_alt</span>
+                                Evidence: analyze_log_file
+                            </h2>
+                            <button
+                                class="text-[10px] font-mono text-primary-container border border-primary-container/20 px-2 py-1 hover:bg-primary-container/10">DOWNLOAD_RAW</button>
+                        </div>
+                        <div class="bg-black/40 p-4 font-mono text-[11px] leading-tight text-on-surface-variant overflow-x-auto">
+                            <div class="flex gap-4">
+                                <span class="text-on-surface/20 shrink-0">04:22:10.455</span>
+                                <span class="text-secondary-container">[HTTP_REQ]</span>
+                                <span>POST /v1/auth/login HTTP/1.1</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-on-surface/20 shrink-0">04:22:10.456</span>
+                                <span class="text-on-surface/60">User-Agent:</span>
+                                <span>Mozilla/5.0 (compatible; G-Crawler/1.1)</span>
+                            </div>
+                            <div class="flex gap-4 mt-2">
+                                <span class="text-on-surface/20 shrink-0">04:22:10.457</span>
+                                <span class="text-on-tertiary-container">[MALICIOUS_PAYLOAD]</span>
+                                <span
+                                    class="text-on-tertiary-container bg-error-container/10 px-1 font-bold">username=admin'
+                                    OR '1'='1' --&amp;password=null</span>
+                            </div>
+                            <div class="flex gap-4 mt-2">
+                                <span class="text-on-surface/20 shrink-0">04:22:10.458</span>
+                                <span class="text-primary-container">[QUORIX_INTERCEPT]</span>
+                                <span>Action: BlockedRequest, Reason: SQL_Injection_Pattern_Match</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-on-surface/20 shrink-0">04:22:10.459</span>
+                                <span class="text-primary-container">[SENTINEL_INTERCEPT]</span>
+                                <span>Status Code: 403 Forbidden</span>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- External Intelligence (Right Col) -->
+                    <section class="md:col-span-5 bg-surface-container-low p-6 border-t-2 border-secondary-container">
+                        <div class="flex items-center gap-2 mb-6">
+                            <span class="material-symbols-outlined text-secondary-container">language</span>
+                            <h2 class="font-headline font-bold text-on-surface uppercase tracking-widest">External
+                                Intelligence</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-surface-container-highest/50 p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-[10px] font-mono text-on-surface/40">AbuseIPDB_REPORT_ID: #88219</span>
+                                    <span class="text-secondary-container font-mono text-xs">CONFIDENCE: 99%</span>
+                                </div>
+                                <div class="text-lg font-mono text-on-surface mb-2">192.168.1.45</div>
+                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-surface-container-lowest p-2 border-l border-outline-variant">
+                                        <div class="text-[9px] text-on-surface/40 uppercase">Country</div>
+                                        <div class="text-xs uppercase font-bold">Unknown (Tor Node)</div>
+                                    </div>
+                                    <div class="bg-surface-container-lowest p-2 border-l border-outline-variant">
+                                        <div class="text-[9px] text-on-surface/40 uppercase">ISP</div>
+                                        <div class="text-xs uppercase font-bold">Virtual-Hosting-Net</div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span
+                                        class="bg-error-container/10 border border-error-container/20 text-on-tertiary-container text-[10px] px-2 py-0.5 uppercase">Brute-Force</span>
+                                    <span
+                                        class="bg-error-container/10 border border-error-container/20 text-on-tertiary-container text-[10px] px-2 py-0.5 uppercase">SQL
+                                        Injection</span>
+                                    <span
+                                        class="bg-error-container/10 border border-error-container/20 text-on-tertiary-container text-[10px] px-2 py-0.5 uppercase">Exploited
+                                        Host</span>
+                                </div>
+                            </div>
+                            <div
+                                class="p-4 border-2 border-dashed border-outline-variant/20 flex flex-col items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-on-surface/20">map</span>
+                                <span class="text-[10px] font-mono text-on-surface/40">GEO_LOCATION_MAP_DATA_REDACTED</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Action Footer -->
+                <div
+                    class="mt-12 flex flex-col md:flex-row gap-4 items-center justify-between p-6 bg-surface-container border border-outline-variant/10">
+                    <div class="flex gap-4">
+                        <button
+                            class="bg-surface-bright hover:bg-surface-variant text-on-surface border border-outline-variant/30 px-6 py-2 font-headline font-bold text-xs uppercase transition-colors">
+                            ARCHIVE CASE
+                        </button>
+                        <button
+                            class="bg-surface-bright hover:bg-surface-variant text-on-surface border border-outline-variant/30 px-6 py-2 font-headline font-bold text-xs uppercase transition-colors">
+                            RE-EVALUATE
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="text-right">
+                            <div class="text-[9px] font-mono text-on-surface/40">INCIDENT_OWNER</div>
+                            <div class="text-xs font-bold uppercase">ADMIN_CHRONOS</div>
+                        </div>
+                        <button
+                            class="bg-primary-container text-on-primary-container font-headline font-black px-10 py-3 text-sm tracking-tighter uppercase active:scale-95 transition-transform">
+                            CLOSE INVESTIGATION
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Footer -->
+    <footer
+        class="fixed bottom-0 left-0 w-full z-50 px-4 py-1 flex justify-between items-center bg-[#05070A] text-[#00FF41] font-mono text-[10px] uppercase tracking-widest border-t border-[#00FF41]/20 shadow-[0_-4px_20px_rgba(0,255,65,0.05)]">
+        <div class="flex gap-4">
+            <span class="opacity-60">CONSOLE_LOG: analyze_log_file executing...</span>
+        </div>
+        <div class="flex gap-4">
+            <span class="cursor-pointer hover:text-[#00FF41]">V_2.4.0</span>
+            <span class="text-primary-container animate-pulse">SYS_READY</span>
+        </div>
+    </footer>
+</body>
+
+</html>

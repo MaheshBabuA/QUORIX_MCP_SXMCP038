@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>QUORIX_MCP // SYSTEM_LOGS</title>
+    <link href="./style.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .mono-data {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e14;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b4b37;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ff41;
+        }
+
+        .threat-matrix {
+            background-image: radial-gradient(#31353c 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+    <div class="flex h-screen w-full">
+        <!-- SideNavBar -->
+        <aside class="bg-[#0A0E14] flex flex-col h-screen border-r border-[#1A1F26] docked left-0 h-full w-64 shrink-0">
+            <div class="p-6">
+                <div class="text-[#00FF41] font-black font-headline tracking-widest text-lg mb-8">QUORIX_MCP</div>
+                <div class="flex items-center gap-3 mb-10">
+                    <div
+                        class="w-10 h-10 bg-surface-container-high flex items-center justify-center border border-outline-variant/30 relative">
+                        <img class="w-full h-full object-cover" src="./assets/agent_avatar.png" />
+                        <div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-primary-container"></div>
+                    </div>
+                    <div>
+                        <div class="font-headline text-sm font-bold uppercase text-primary-container">QUORIX_01</div>
+                        <div class="font-headline text-[10px] uppercase text-on-surface-variant/60 tracking-wider">
+                            Autonomous Mode</div>
+                    </div>
+                </div>
+                <nav class="space-y-1">
+                    <a class="flex items-center gap-3 px-4 py-3 font-headline text-sm font-bold uppercase transition-colors duration-150 text-[#DFE2EB]/60 hover:bg-[#1A1F26] hover:text-[#00FF41]"
+                        href="./index.html">
+                        <span class="material-symbols-outlined text-xl">grid_view</span>
+                        Dashboard
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 font-headline text-sm font-bold uppercase transition-colors duration-150 text-[#DFE2EB]/60 hover:bg-[#1A1F26] hover:text-[#00FF41]"
+                        href="./investigations.html">
+                        <span class="material-symbols-outlined text-xl">search_check</span>
+                        Investigations
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 font-headline text-sm font-bold uppercase transition-colors duration-150 text-[#DFE2EB]/60 hover:bg-[#1A1F26] hover:text-[#00FF41]"
+                        href="./reports.html">
+                        <span class="material-symbols-outlined text-xl">analytics</span>
+                        Reports
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 font-headline text-sm font-bold uppercase transition-colors duration-150 text-[#00FF41] bg-[#00FF41]/5 border-l-4 border-[#00FF41]"
+                        href="./logs.html">
+                        <span class="material-symbols-outlined text-xl">terminal</span>
+                        System Logs
+                    </a>
+                </nav>
+            </div>
+            <div class="mt-auto p-6">
+                <button
+                    class="w-full py-4 bg-primary-container text-on-primary font-headline text-xs font-black tracking-widest uppercase hover:shadow-[0_0_15px_rgba(0,255,65,0.4)] transition-all duration-300">
+                    DEPLOY COUNTERMEASURE
+                </button>
+            </div>
+        </aside>
+        <!-- Main Canvas -->
+        <main class="flex-1 flex flex-col min-w-0 bg-background overflow-hidden relative">
+            <!-- TopAppBar -->
+            <header
+                class="bg-[#10141A] text-[#00FF41] font-headline tracking-tighter uppercase flex justify-between items-center w-full px-6 py-3 border-b border-outline-variant/10 z-10">
+                <div class="flex items-center gap-8">
+                    <div class="text-xl font-black text-[#00FF41] tracking-widest">QUORIX_MCP</div>
+                    <nav class="flex gap-6">
+                        <span
+                            class="text-xs font-bold border-b-2 border-[#00FF41] pb-1 cursor-pointer">SYS_CONFIG</span>
+                        <span
+                            class="text-xs font-bold text-[#DFE2EB] hover:text-[#00FF41] transition-all pb-1 cursor-pointer">THREAT_FEED</span>
+                        <span
+                            class="text-xs font-bold text-[#DFE2EB] hover:text-[#00FF41] transition-all pb-1 cursor-pointer">NODE_MAP</span>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="bg-surface-container-low px-3 py-1 flex items-center gap-2 border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-sm">search</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-[10px] w-32 font-mono placeholder:text-on-surface-variant/40"
+                            placeholder="QUERY_LOGS..." type="text" />
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="p-2 text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95"><span
+                                class="material-symbols-outlined">monitor_heart</span></button>
+                        <button
+                            class="p-2 text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95"><span
+                                class="material-symbols-outlined">security</span></button>
+                        <button
+                            class="p-2 text-[#DFE2EB] hover:bg-[#00FF41]/10 hover:text-[#00FF41] transition-all duration-75 active:scale-95"><span
+                                class="material-symbols-outlined">sensors</span></button>
+                    </div>
+                </div>
+            </header>
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-surface threat-matrix">
+                <!-- Hero Connectivity Status -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 flex flex-col gap-6">
+                        <!-- API STATUS BOARD -->
+                        <section
+                            class="bg-surface-container-low p-6 border-l-2 border-primary-container relative group overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-5 text-on-surface">
+                                <span class="material-symbols-outlined text-6xl">hub</span>
+                            </div>
+                            <div class="flex justify-between items-end mb-6">
+                                <div>
+                                    <h2 class="font-headline text-lg font-bold tracking-tight text-on-surface mb-1">
+                                        API_CONNECTIVITY_MATRIX</h2>
+                                    <p class="font-body text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">
+                                        Global Endpoint Verification</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-mono text-[10px] text-primary-container">LAST_POLL: 0.002s
+                                        AGO</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div
+                                    class="bg-surface-container-lowest p-4 border border-outline-variant/10 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#00FF41]">
+                                        </div>
+                                        <span
+                                            class="font-headline text-xs font-bold uppercase tracking-widest">AbuseIPDB</span>
+                                    </div>
+                                    <span
+                                        class="font-mono text-[10px] text-primary-container bg-primary-container/10 px-2 py-0.5">ESTABLISHED</span>
+                                </div>
+                                <div
+                                    class="bg-surface-container-lowest p-4 border border-outline-variant/10 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#00FF41]">
+                                        </div>
+                                        <span
+                                            class="font-headline text-xs font-bold uppercase tracking-widest">OpenAI_v4</span>
+                                    </div>
+                                    <span
+                                        class="font-mono text-[10px] text-primary-container bg-primary-container/10 px-2 py-0.5">ESTABLISHED</span>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- REAL-TIME EXECUTION LOG -->
+                        <section
+                            class="bg-surface-container-low flex flex-col border-l-2 border-secondary-container h-[500px]">
+                            <div
+                                class="p-4 bg-surface-container-high border-b border-outline-variant/10 flex justify-between items-center">
+                                <h3
+                                    class="font-headline text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-secondary-container text-sm">terminal</span>
+                                    Real-time Execution Log
+                                </h3>
+                                <div class="flex gap-3">
+                                    <span
+                                        class="text-[10px] font-mono text-on-surface-variant/40 italic">STREAMING_ACTIVE...</span>
+                                    <div class="flex gap-1">
+                                        <div class="w-1 h-3 bg-secondary-container/20"></div>
+                                        <div class="w-1 h-3 bg-secondary-container/50"></div>
+                                        <div class="w-1 h-3 bg-secondary-container"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 overflow-y-auto p-4 font-mono text-[11px] leading-relaxed space-y-3 bg-[#05070A]">
+                                <!-- Log Entry 1 -->
+                                <div class="group">
+                                    <div class="flex items-start gap-4 text-on-surface-variant/40">
+                                        <span>[14:22:01]</span>
+                                        <span class="text-primary-container">INVOKE: analyze_log_file</span>
+                                        <span class="ml-auto text-[9px]">ID: 882-AX</span>
+                                    </div>
+                                    <div class="pl-8 border-l border-outline-variant/20 mt-1 py-1 text-on-surface/80">
+                                        <div class="text-secondary-container/70">INPUT: { path: "/var/log/auth.log",
+                                            focus:
+                                            "SSH_AUTH_FAIL" }</div>
+                                        <div class="text-on-surface-variant/60">OUTPUT: Found 42 persistent failures
+                                            from IP:
+                                            185.156.177.21. Strategy: Escalate to IP_REP_CHECK.</div>
+                                    </div>
+                                </div>
+                                <!-- Log Entry 2 -->
+                                <div class="group">
+                                    <div class="flex items-start gap-4 text-on-surface-variant/40">
+                                        <span>[14:22:03]</span>
+                                        <span class="text-primary-container">INVOKE: check_ip_reputation</span>
+                                        <span class="ml-auto text-[9px]">ID: 883-AX</span>
+                                    </div>
+                                    <div class="pl-8 border-l border-outline-variant/20 mt-1 py-1 text-on-surface/80">
+                                        <div class="text-secondary-container/70">INPUT: { target: "185.156.177.21",
+                                            source:
+                                            "AbuseIPDB" }</div>
+                                        <div class="text-on-surface-variant/60">OUTPUT: AbuseScore: 84/100. Entity:
+                                            "Digital
+                                            Ocean VPN". Known malicious node.</div>
+                                    </div>
+                                </div>
+                                <!-- Log Entry 3 -->
+                                <div class="group">
+                                    <div class="flex items-start gap-4 text-on-surface-variant/40">
+                                        <span>[14:22:04]</span>
+                                        <span class="text-primary-container">INVOKE: generate_incident_report</span>
+                                        <span class="ml-auto text-[9px]">ID: 884-AX</span>
+                                    </div>
+                                    <div class="pl-8 border-l border-outline-variant/20 mt-1 py-1 text-on-surface/80">
+                                        <div class="text-secondary-container/70">INPUT: { threat_lvl: "CRITICAL",
+                                            engine:
+                                            "GPT-4" }</div>
+                                        <div class="text-on-surface-variant/60">OUTPUT: Narrative report generated.
+                                            Summary:
+                                            Distributed Brute Force attempt neutralized. Root cause: Credential
+                                            Stuffing.
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Current Activity -->
+                                <div class="flex items-center gap-2 text-primary-container pt-2">
+                                    <span class="material-symbols-outlined text-sm animate-spin">sync</span>
+                                    <span>LISTENING_FOR_EVENTS_ON_SOCKET_0...</span>
+                                    <span class="inline-block w-2 h-4 bg-primary-container animate-pulse"></span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- AGENT CONFIGURATION PANEL -->
+                    <aside class="flex flex-col gap-6">
+                        <section class="bg-surface-container-high p-6 border-t-2 border-outline relative">
+                            <h2
+                                class="font-headline text-sm font-black uppercase tracking-widest mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary-container">tune</span>
+                                Agent Configuration
+                            </h2>
+                            <!-- Autonomous Toggle -->
+                            <div class="space-y-4 mb-8">
+                                <div
+                                    class="flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/10">
+                                    <div>
+                                        <div
+                                            class="text-[10px] font-headline font-bold text-on-surface uppercase tracking-wider">
+                                            Autonomous Mode</div>
+                                        <div class="text-[9px] text-on-surface-variant/50 font-mono">Agent may execute
+                                            actions</div>
+                                    </div>
+                                    <div
+                                        class="w-12 h-6 bg-primary-container/20 border border-primary-container flex items-center p-1 cursor-pointer">
+                                        <div class="w-4 h-4 bg-primary-container"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Confidence Slider -->
+                            <div class="space-y-3 mb-8">
+                                <div class="flex justify-between items-end">
+                                    <label
+                                        class="text-[10px] font-headline font-bold uppercase tracking-wider">Confidence
+                                        Threshold</label>
+                                    <span class="font-mono text-xs text-primary-container">0.85_σ</span>
+                                </div>
+                                <div class="relative h-2 bg-surface-container-lowest border border-outline-variant/20">
+                                    <div class="absolute left-0 top-0 bottom-0 bg-primary-container w-[85%]"></div>
+                                    <div
+                                        class="absolute left-[85%] -top-1 w-1 h-4 bg-on-surface shadow-[0_0_10px_#00FF41]">
+                                    </div>
+                                </div>
+                                <p class="text-[9px] text-on-surface-variant/40 leading-tight">Threshold for tool
+                                    execution
+                                    without human override.</p>
+                            </div>
+                            <!-- Escalation Settings -->
+                            <div class="space-y-4">
+                                <label
+                                    class="text-[10px] font-headline font-bold uppercase tracking-wider block">Incident
+                                    Escalation</label>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <button
+                                        class="flex items-center justify-between p-3 bg-surface-container-lowest border border-outline-variant/10 text-left hover:border-primary-container transition-colors">
+                                        <span class="text-[10px] font-mono uppercase">Severity: HIGH</span>
+                                        <span
+                                            class="material-symbols-outlined text-sm text-on-surface-variant/40">expand_more</span>
+                                    </button>
+                                    <button
+                                        class="flex items-center justify-between p-3 bg-surface-container-lowest border border-outline-variant/10 text-left hover:border-primary-container transition-colors">
+                                        <span class="text-[10px] font-mono uppercase">Route: SOC_LEAD</span>
+                                        <span
+                                            class="material-symbols-outlined text-sm text-on-surface-variant/40">expand_more</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button
+                                class="mt-8 w-full py-3 border border-primary-container text-primary-container font-headline text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary-container/10 transition-all active:scale-95">
+                                COMMIT_CHANGES
+                            </button>
+                        </section>
+                        <!-- THREAT LEVEL HUD -->
+                        <section
+                            class="bg-surface-container-low p-6 flex flex-col items-center justify-center border border-error-container/20 group">
+                            <div class="relative w-32 h-32 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90">
+                                    <circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent"
+                                        r="58" stroke="currentColor" stroke-width="2"></circle>
+                                    <circle class="text-secondary-container" cx="64" cy="64" fill="transparent" r="58"
+                                        stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="100"
+                                        stroke-width="4"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span
+                                        class="font-headline text-2xl font-black text-secondary-container">LVL_3</span>
+                                    <span class="text-[8px] font-mono uppercase text-on-surface-variant">Elevated</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <p class="text-[10px] font-headline font-bold uppercase tracking-tighter">System
+                                    Fragility
+                                    Score</p>
+                                <div class="mt-2 flex gap-1 justify-center">
+                                    <div class="w-6 h-1 bg-secondary-container"></div>
+                                    <div class="w-6 h-1 bg-secondary-container"></div>
+                                    <div class="w-6 h-1 bg-secondary-container/20"></div>
+                                    <div class="w-6 h-1 bg-secondary-container/20"></div>
+                                </div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+                <!-- BOTTOM MODULES -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-20">
+                    <div class="bg-surface-container-low p-4 flex gap-4 items-center">
+                        <span class="material-symbols-outlined text-primary-container">dns</span>
+                        <div>
+                            <div class="text-[9px] font-mono text-on-surface-variant">ACTIVE_NODES</div>
+                            <div class="text-lg font-headline font-black">12/12</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low p-4 flex gap-4 items-center">
+                        <span class="material-symbols-outlined text-primary-container">speed</span>
+                        <div>
+                            <div class="text-[9px] font-mono text-on-surface-variant">AVG_TOOL_LATENCY</div>
+                            <div class="text-lg font-headline font-black">42ms</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low p-4 flex gap-4 items-center">
+                        <span class="material-symbols-outlined text-secondary-container">database</span>
+                        <div>
+                            <div class="text-[9px] font-mono text-on-surface-variant">LOGS_PROCESSED</div>
+                            <div class="text-lg font-headline font-black">1.2M</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low p-4 flex gap-4 items-center border-l-2 border-error-container">
+                        <span class="material-symbols-outlined text-error-container">warning</span>
+                        <div>
+                            <div class="text-[9px] font-mono text-on-surface-variant">BLOCKED_IPS</div>
+                            <div class="text-lg font-headline font-black">4,902</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer
+                class="bg-[#05070A] text-[#00FF41] font-mono text-[10px] uppercase tracking-widest fixed bottom-0 left-0 w-full z-50 px-4 py-1 flex justify-between items-center docked full-width bottom-0 border-t border-[#00FF41]/20 shadow-[0_-4px_20px_rgba(0,255,65,0.05)]">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1"><span
+                            class="w-1.5 h-1.5 bg-primary-container rounded-full"></span> CONSOLE_LOG: analyze_log_file
+                        executing...</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="hover:text-[#00FF41] cursor-pointer transition-all">V_2.4.0</span>
+                    <span class="hover:text-[#00FF41] cursor-pointer transition-all text-[#00FF41]">SYS_READY</span>
+                    <div class="flex items-center gap-2 border-l border-outline-variant/30 pl-4 ml-2">
+                        <span>CPU: 12%</span>
+                        <span>MEM: 4.2GB</span>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

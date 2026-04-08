@@ -1,0 +1,60 @@
+Quorix MCP - Cyber Threat Intelligence is ready
+Processing request of type ListToolsRequest
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\PC\OneDrive\Desktop\RNS hackathon\client.py", line 67, in run_investigation
+  |     async with stdio_client(server_params) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\mcp\client\stdio\__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\mcp\client\stdio\__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "C:\Users\PC\OneDrive\Desktop\RNS hackathon\client.py", line 68, in run_investigation
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\mcp\shared\session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "C:\Users\PC\OneDrive\Desktop\RNS hackathon\client.py", line 114, in run_investigation
+      |     raise e
+      |   File "C:\Users\PC\OneDrive\Desktop\RNS hackathon\client.py", line 104, in run_investigation
+      |     response = await self.client.chat.completions.create(
+      |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |     ...<4 lines>...
+      |     )
+      |     ^
+      |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\openai\resources\chat\completions\completions.py", line 2714, in create
+      |     return await self._post(
+      |            ^^^^^^^^^^^^^^^^^
+      |     ...<49 lines>...
+      |     )
+      |     ^
+      |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\openai\_base_client.py", line 1884, in post
+      |     return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "C:\Users\PC\AppData\Local\Programs\Python\Python314\Lib\site-packages\openai\_base_client.py", line 1669, in request
+      |     raise self._make_status_error_from_response(err.response) from None
+      | openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+      +------------------------------------
+
+[1m[INIT][0m Connecting to Quorix MCP - Cyber Threat Intelligence...
+
+[1m[THOUGHT][0m Initializing automated investigation sequence...
+
+[93m[SYSTEM][0m Primary OpenAI quota exceeded. Switching to fallback intelligence node...
